@@ -36,3 +36,19 @@
 - Install React Three Fiber and Three.js dependencies only when beginning model integration.
 - Add an isolated client-side reactor component that loads `/models/arc-reactor.glb` and replace the `ReactorPlaceholder` invocation in `src/app/page.tsx`.
 - Preserve both original asset paths. Tune camera, scale, orientation and lighting responsively. Do not begin power-up animation work until the model renders reliably.
+
+## Run 01 — Final Verification
+
+Date: 19 December 2026
+
+- npm install completed successfully.
+- Production build completed successfully.
+- Next.js version: 15.5.31.
+- TypeScript checks passed.
+- Lint checks passed.
+- Static homepage generation passed.
+- Main route successfully prerendered.
+- GitHub repository synchronized.
+
+Status: RUN 01 COMPLETE.
+Next milestone: RUN 02 — Arc Reactor Cinematic Experience.
