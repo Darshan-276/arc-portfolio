@@ -81,3 +81,26 @@ Date: 19 December 2026
 
 Status: RUN 01 COMPLETE.
 Next milestone: RUN 02 — Arc Reactor Cinematic Experience.
+
+## Run 02 — Completion Pass
+
+### Runtime repair and persistent scene
+- Removed the Drei `Html` Suspense fallback. The previous configuration could ask React to replace a React Three Fiber Canvas with DOM while its internal renderer was reconciling, producing the synchronous-root-unmount error in React 19.
+- The loader/error status is now normal accessible DOM. A model-specific boundary renders `null` only for failed R3F content, leaving the single Canvas mounted.
+- The Canvas persists during preparation, dormant state, initialization, ignition, skip, and homepage idle state. GSAP timelines are killed on component unmount.
+
+### Actual model inspection
+- Parsed `public/models/arc-reactor.glb` with `GLTFLoader`: 16 mesh objects, 16 position-bearing geometries, 16 materials; bounding box is non-empty at approximately `21.638 × 5.630 × 39.629` units.
+- The runtime clone is centred and normalized. The supplied asset is authored in an X/Z presentation plane, so its display parent rotates it onto the camera-facing plane. Source materials are cloned before animation changes; original copper/gunmetal material color data remains intact.
+- Runtime development logs report the HEAD asset response and scene metrics. Initialize remains disabled until the actual GLTF scene reports ready.
+
+### Cinematic sequence
+- Normal motion targets 9 seconds: 0–1.5 mechanical spin-up/camera push, 1.5–3.5 energy accumulation, 3.5–6.5 disk formation, 6.5–7.5 ignition, 7.5–9 pullback and panel reveal.
+- The energy system combines a shader-driven tilted annular surface, two independently brightening orbital ribbons, particles, a separate additive core sphere, and dynamic cyan illumination. It does not replace the mechanical GLB.
+- The central rendered model becomes a Journey control once online, in addition to the accessible DOM Journey link. Four corner panels remain DOM links.
+
+### Completion-pass verification
+- `npx tsc --noEmit --incremental false` passed after the repair.
+- GLB structure validation passed using the installed Three.js `GLTFLoader`.
+- Browser/WebGL interaction could not be executed in this environment because the browser helper failed to start with an invalid working-directory error. The production build process also stalled before compiler output on two attempts; it is not recorded as passed. `npm run lint` invokes Next's interactive initial ESLint setup rather than a noninteractive lint command.
+- Remaining verification: run `npm run dev` locally, wait for `REACTOR STATUS: DORMANT`, click Initialize, verify the 9-second sequence and Skip Intro, then run `npm run build` from an unrestricted local terminal.

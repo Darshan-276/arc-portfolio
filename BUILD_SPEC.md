@@ -22,6 +22,8 @@ Background `#080B12`; panel `#101827`; gunmetal `#1A2635`; arc cyan `#00CFFF`; a
 Only supplied identity and Posture Guard concept details are populated. Education, URLs and resume remain unconfigured. Posture Guard's IMU feedback and connected dashboard are explicitly described as planned capabilities.
 
 ## Run 02 experience architecture
-- `src/components/reactor/ArcReactorExperience.tsx` dynamically loads the client-only experience and mounts one persistent Canvas with the selected GLB, procedural shader disk, orbit layers and points.
+- `src/components/reactor/ArcReactorExperience.tsx` dynamically loads the client-only experience and mounts one persistent Canvas with the selected GLB, a core-energy mesh, procedural shader disk, two orbital ribbon layers and points.
 - Native DOM controls provide initialization, skip, four section links and Journey access. `src/app/page.tsx` retains all original content sections.
-- The animated hero uses a translucent CSS star field and HTML telemetry. See `BUILD_LOG.md` for verification constraints and `ASSET_CREDITS.md` for source attribution.
+- The GLB is loaded at `/models/arc-reactor.glb`, centred from its runtime bounding box, rotated from its authored X/Z presentation plane to face the camera, and lit with neutral, copper and cyan sources. Cached source materials are cloned before their existing emissive materials are animated.
+- The normal-motion timeline targets nine seconds: 0–1.5 mechanical awakening, 1.5–3.5 energy accumulation, 3.5–6.5 accretion formation, 6.5–7.5 core ignition, and 7.5–9 camera pullback plus panel/telemetry reveal. Reduced motion shortens this sequence and lowers particle density.
+- The animated hero uses a translucent CSS star field and HTML telemetry. The DOM loading status remains outside the R3F Canvas so the Canvas is never replaced during Suspense resolution. See `BUILD_LOG.md` for verification constraints and `ASSET_CREDITS.md` for source attribution.
