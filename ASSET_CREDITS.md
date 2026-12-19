@@ -1,14 +1,11 @@
-# Third-Party Asset Credits
+# Asset Credits
 
-## Iron Man's Arc Reactor
+## Arc Reactor GLB
 
-- **Asset:** Iron Man's Arc Reactor
-- **Creator:** MT3D
-- **Source:** https://sketchfab.com/3d-models/iron-mans-arc-reactor-605872b9479243ea934bd7e40b440c74
-- **License:** Creative Commons Attribution (CC BY), as displayed on the Sketchfab download listing.
+- Asset: Iron Man's Arc Reactor
+- Source: [Sketchfab model page](https://sketchfab.com/3d-models/iron-mans-arc-reactor-605872b9479243ea934bd7e40b440c74)
+- Creator attribution supplied with the download: MT3D
+- License supplied with the download listing: Creative Commons Attribution (CC BY)
+- Local asset: `public/models/arc-reactor.glb`
 
-This asset is included as a third-party model for the A.R.C. portfolio's 3D visual experience.
-
-The asset remains subject to its original license and attribution requirements. The repository's MIT License applies to original project code, not automatically to this third-party asset.
-
-The asset creator's license does not independently grant rights to underlying Iron Man / Marvel intellectual property.
+The original Blender working file at `assets/blender/arc-reactor-working-v2.blend` is retained as supplied. Confirm the exact CC BY version and attribution wording from the downloaded model's license record before public deployment.

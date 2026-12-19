@@ -21,5 +21,7 @@ Background `#080B12`; panel `#101827`; gunmetal `#1A2635`; arc cyan `#00CFFF`; a
 ## Content rules
 Only supplied identity and Posture Guard concept details are populated. Education, URLs and resume remain unconfigured. Posture Guard's IMU feedback and connected dashboard are explicitly described as planned capabilities.
 
-## Later milestones
-Run 02 should isolate a client-side React Three Fiber reactor component, load `/models/arc-reactor.glb`, and replace only `ReactorPlaceholder` within the hero visual. Keep the source GLB and Blender file intact. Confirm scale, orientation, materials, camera framing and mobile performance before adding power-up effects.
+## Run 02 experience architecture
+- `src/components/reactor/ArcReactorExperience.tsx` dynamically loads the client-only experience and mounts one persistent Canvas with the selected GLB, procedural shader disk, orbit layers and points.
+- Native DOM controls provide initialization, skip, four section links and Journey access. `src/app/page.tsx` retains all original content sections.
+- The animated hero uses a translucent CSS star field and HTML telemetry. See `BUILD_LOG.md` for verification constraints and `ASSET_CREDITS.md` for source attribution.

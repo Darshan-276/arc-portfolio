@@ -32,12 +32,41 @@
 - Production build and runtime remain unverified until npm registry access is available and dependencies are installed.
 - Navigation active state updates on click and does not track scroll position.
 
-## Run 02 handoff
-- Install React Three Fiber and Three.js dependencies only when beginning model integration.
-- Add an isolated client-side reactor component that loads `/models/arc-reactor.glb` and replace the `ReactorPlaceholder` invocation in `src/app/page.tsx`.
-- Preserve both original asset paths. Tune camera, scale, orientation and lighting responsively. Do not begin power-up animation work until the model renders reliably.
+## Run 02 — Implemented
 
-## Run 01 — Final Verification
+### Added
+- `src/components/reactor/ArcReactorExperience.tsx`: one dynamically loaded client experience, a single persistent R3F Canvas and GLB scene, material/core lighting response, procedural animated annular shader, layered orbital tubes, a compact points particle field, HTML controls, and a scene error boundary.
+- `ASSET_CREDITS.md`: supplied Sketchfab source and attribution details.
+- Dependency declarations in `package.json` for Fiber, Drei, Three, GSAP and Three.js types.
+
+### Updated
+- `src/app/page.tsx`: retains the original content sections and mounts the reactor experience.
+- `src/app/globals.css`: experience environment, intro controls, reveal navigation, energy atmosphere, responsive composition and reduced-motion CSS.
+- `BUILD_SPEC.md`, `README.md`, `BUILD_LOG.md`.
+
+### Model / animation notes
+- Actual model: `public/models/arc-reactor.glb`, 6,821,084 bytes. Blender source untouched.
+- GLB internal node/material hierarchy was not inspected in this environment because Three.js tooling could not be installed. The model is auto-centered and normalized from its runtime bounding box; the animation uses restrained whole-assembly axial rotation rather than assumed per-mesh pivots.
+- One Canvas and one GLB are mounted; a GSAP timeline ramps shader/light power, scales the canvas and reveals the navigation. The same scene stays mounted on skip and after the reveal.
+- Energy uses a procedural GLSL ring surface, two torus layers and 55/110 points (mobile/desktop). Renderer DPR is capped at 1.2 mobile and 1.65 desktop; shadows and post-processing are disabled.
+- Reduced motion shortens the activation sequence and CSS transitions; particle count is reduced on mobile. The user can skip after initialization.
+- GLB load/WebGL scene errors are logged and caught by an HTML fallback, and the section navigation remains available.
+
+### Dependencies / verification
+- Intended versions declared: `@react-three/drei ^10.7.6`, `@react-three/fiber ^9.3.0`, `gsap ^3.13.0`, `three ^0.180.0`, `@types/three ^0.180.0`.
+- `npm install three @react-three/fiber @react-three/drei gsap @types/three --fetch-timeout=15000 --fetch-retries=0` failed: `ENOTFOUND registry.npmjs.org`.
+- The existing lockfile therefore remains from Run 01 and does not contain the new dependencies. `npm ci` will require registry access after the lockfile is regenerated.
+- `npx tsc --noEmit` was attempted and failed with missing module/type errors for the unavailable R3F, Drei, Three and GSAP packages.
+- `npm run build` was attempted and failed at module resolution for those same unavailable packages. The application build is not verified.
+- Browser interaction, WebGL rendering, camera framing and navigation clicks could not be tested without the dependencies and a running app.
+
+### Limitations / Run 03 handoff
+- Restore npm registry access, run `npm install` to materialize and commit a synchronized lockfile, then run `npx tsc --noEmit`, `npm run build`, and inspect desktop/mobile rendering in a WebGL browser.
+- Verify model front orientation, visible metallic material detail, scale and framing against the actual loaded GLB. Update alignment only from observed results.
+- Current desktop panels occupy the four requested corners; the compact mobile arrangement is corner based and should be visually checked for overlap.
+- Run 03 can continue with visual polish and interaction refinements after the above model and runtime checks. Do not treat the unverified visual criteria as passed.
+
+## Run 01 — Original Verification Record
 
 Date: 19 December 2026
 
